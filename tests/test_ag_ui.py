@@ -84,6 +84,7 @@ from pydantic_ai.tools import (
     AgentDepsT,
     DeferredToolRequests,
     DeferredToolResults,
+    Tool as PydanticAITool,
     ToolApproved,
     ToolDefinition,
     ToolDenied,
@@ -135,6 +136,10 @@ with try_import() as imports_successful:
 with try_import() as anthropic_imports_successful:
     from pydantic_ai.models.anthropic import AnthropicModel, AnthropicModelSettings
     from pydantic_ai.providers.anthropic import AnthropicProvider
+
+with try_import() as openai_imports_successful:
+    from pydantic_ai.models.openai import OpenAIResponsesModel
+    from pydantic_ai.providers.openai import OpenAIProvider
 
 with try_import():
     # `ReasoningMessage` was added in ag-ui-protocol 0.1.11 (`ENCRYPTED_VALUE_VERSION`), which also
@@ -3121,6 +3126,33 @@ async def test_thinking_roundtrip_anthropic(allow_model_requests: None, anthropi
             ),
         ]
     )
+
+
+@pytest.mark.vcr()
+@pytest.mark.skipif(not openai_imports_successful(), reason='openai not installed')
+async def test_hosted_tool_search_return_without_call_id(allow_model_requests: None, openai_api_key: str) -> None:
+    """A hosted tool search must not abort the run when its output item carries no `call_id`.
+
+    OpenAI returns `call_id: null` on a hosted `tool_search` output, so the streamed
+    `NativeToolSearchReturnPart` keeps the output item's own ID (`tso_…`) rather than the
+    registered call's. Looking that up unguarded raised `KeyError`, which the adapter
+    surfaced as `RUN_ERROR` — the run ended with no answer and every `defer_loading` tool
+    was unreachable through AG-UI.
+    """
+    model = OpenAIResponsesModel('gpt-5.5-2026-04-23', provider=OpenAIProvider(api_key=openai_api_key))
+    agent = Agent(
+        model,
+        tools=[PydanticAITool(current_time, defer_loading=True)],
+        instructions='Additional capabilities, loaded on demand: `current_time()`.',
+    )
+    run_input = create_input(UserMessage(id=uuid_str(), role='user', content='What time is it? Use your tools.'))
+
+    events = await run_and_collect_events(agent, run_input)
+    event_types = [event['type'] for event in events]
+
+    assert 'RUN_ERROR' not in event_types
+    assert event_types[-1] == 'RUN_FINISHED'
+    assert 'TOOL_CALL_RESULT' in event_types, 'the deferred tool should have been discovered and run'
 
 
 async def test_tool_local_then_ag_ui() -> None:

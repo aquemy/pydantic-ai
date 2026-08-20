@@ -375,7 +375,12 @@ class AGUIEventStream(UIEventStream[RunAgentInput, BaseEvent, AgentDepsT, Output
         yield ToolCallEndEvent(tool_call_id=builtin_id)
 
     async def handle_builtin_tool_return(self, part: NativeToolReturnPart) -> AsyncIterator[BaseEvent]:
-        tool_call_id = self._builtin_tool_call_ids[part.tool_call_id]
+        tool_call_id = self._builtin_tool_call_ids.get(part.tool_call_id)
+        if tool_call_id is None:
+            # A hosted tool search whose output item carries no `call_id` keeps that item's own
+            # identity, so no call was registered under it. A result naming an ID the client never
+            # saw a `TOOL_CALL_START` for isn't addressable, so there's nothing to emit.
+            return
         # Use a one-off message ID instead of `self.new_message_id()` to avoid
         # mutating `self.message_id`, which is used as `parent_message_id` for
         # subsequent tool calls in the same response.

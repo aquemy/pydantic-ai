@@ -1,0 +1,323 @@
+interactions:
+- request:
+    headers:
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate, br, zstd
+      connection:
+      - keep-alive
+      content-length:
+      - '681'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+    method: POST
+    parsed_body:
+      include:
+      - reasoning.encrypted_content
+      input:
+      - content: What time is it? Use your tools.
+        role: user
+      instructions: 'Additional capabilities, loaded on demand: `current_time()`.'
+      model: gpt-5.5-2026-04-23
+      reasoning:
+        context: all_turns
+      stream: true
+      tool_choice: auto
+      tools:
+      - type: tool_search
+      - defer_loading: true
+        description: |-
+          <summary>Get the current time in ISO format.</summary>
+          <returns>
+          <description>The current UTC time in ISO format string.</description>
+          </returns>
+        name: current_time
+        parameters:
+          additionalProperties: false
+          properties: {}
+          type: object
+        strict: false
+        type: function
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: |+
+        event: response.created
+        data: {"type":"response.created","response":{"id":"resp_003acf60c95c8490006a869c3c7d8487d2a0a0ae6bd1d0ca85","object":"response","created_at":1787206716,"status":"in_progress","background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"auto","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false},{"type":"tool_search","description":null,"parameters":null}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
+
+        event: response.in_progress
+        data: {"type":"response.in_progress","response":{"id":"resp_003acf60c95c8490006a869c3c7d8487d2a0a0ae6bd1d0ca85","object":"response","created_at":1787206716,"status":"in_progress","background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"auto","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false},{"type":"tool_search","description":null,"parameters":null}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"id":"rs_003acf60c95c8490006a869c3d38c087d2bdde8df328cb2c29","type":"reasoning","content":[],"encrypted_content":"gAAAAABqhpw9RNafFTV9hgRhZ1FBnB8Irr4m6WOUuos_mAqObPhZBS5NX_qT7gI7-_8DyMAO44gBv0c8_IMkP0UcwRB2MUDKG40kyuSbXkiucYQ_1LGjNexJ1noJMfJsygkEyxVg9O1D30rZA8gaAzzEh-qMUxqNIxz1zW_ca5GL_ub7OAMtBuu2bsMVHJYeRSXmx2mMhTdxwbtQFTtfgczSbAATbh3kTnTGsVIHseOJbGf9Tzwt4jbpSMvkHUzirNrZDYx1c2QV6c9NWBAlqjNVf93qubibzgLJRkVvQS_d9ubqZU2FWIouLfjNen5PMJgBEBds_43dldgo6HS-xIzHJbF-z6EP0SBKgjvNegQRPXI778NeEr8uXv3G8SSSTnB69ABowWyKxbBAzFWnTaPvHafHpaAvwOvP6MlTdK6hMpk3EWXWUkVdMqJpHemrZ6LKnLp-aL84YxibcPOoREpqRINdOvLwjcRWyyw3uyYA4hrJvAz_-bb26BdC_LtIun7HMU0QRtqFxb6ZgS0_Pl3BvuAjBHehm_Z24mO4cvfXm08GPi52yr75LHPKi7Vc5QNQDpeYiy7FJIhBFQ76XMuWLE3zmk-fPnp-XRsW1mVPz6JREhze_g7iRn-LTEB1gv0iK9kNRktjDHkEQRF0-OxUkQFrpw2gdcbLkPtE6mLGJpbPcRgQV18ST4_dYZFmZtMS_o9iQ9ame-Lt0EVsf01K47xtVE6GydMVBLiArZ-eIptaKCcv2V_QhG_X2L9rlRl4zCUvIasVK4IuESHPxOTHWmMbiqNGGV9WFSBRZ3RfbEbgx46acvAvwm1Y4pfCo90J9yM15jmRLgre1KeJnJb78tzKiwCM01hsJ6gceEmM7wSyEW15VszA48KI6uCr0tTEfv_MMugQSJGRmLFXpYQNyDJbHMeNg0QmqFF1j_ueSL5lQw7Gmz3YCzf_1bmZ8uyefUKNuQcMhWTNU-2OSseYPlxe4IOkiyzDJ0ywJXwaBOi60OvCXkQkeKWDd3Q85WJtAlzRNDseEWSwyYaoM8La7MKQ5KGd8nMiHv3a1FvvaAgz2SJSw6BdQETG4pnog0NZyLMbRO1nWpI3wXdxScSFg1Xvk3wPI9wLrXaPUz3C-jPX61mlAXUb1WZTxOFd4r1tlgzxjhAE_ELECcK6iBiymLTV5E5CUg==","summary":[]},"output_index":0,"sequence_number":2}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"id":"rs_003acf60c95c8490006a869c3d38c087d2bdde8df328cb2c29","type":"reasoning","content":[],"encrypted_content":"gAAAAABqhpxCbfcSqCElQrzeP4RRrf22lKzSlks4Dp5rzLRnGQKUHObgcO-NmYZaCVorh-c2kF3xBkbAD5Ym9WSm4lOFrskChg553wtgQiMLCgpVEMKxMg8TAZAmOis2EOhWYVEt28Wz8QVWnbIfXPkMtRORVrwirCwSg8ldnO1zq_Y6S52Hvk04IMEWCJI9TlLMTIu-nrfGyCaFyysY2iAsdskP_VOXqCu2inr-flwDnWfjpwm97dLnNShmDxDdqvceTWM5fqd--SYszvVt-eS0PJ66pCg4rUILfWjOqZpw2TB0bNw4y6vQB_YlmOJTH-nHNDFVj1kYZVoTDUA9WZkgColXwTRCGSJ2PPem3UnZd34kTUUo6DZHH3J5y0c20ciELcgzJScSW0NW4rDNtpYVCA4RZ_E478JMdDgd94TLqPi_bmMY2EA6rl_9-XhsSA7di0JLlzbJfh74fHQvRO72I04abVKLgbR_xGUBtwcVBIMrtlvcD9GlMmJ38mBHHvfr4toT8IfcBspDtKbuug83LRxjdKVDemIuPn12TQLp3qHmTsx085r9nBZZq-bbvUbK_aQ4xiWzNh4A6bGs7shCXOrlcGtS8CoWpugm_ars5xh9xTAc1rR2J1Uk1a_Bo3VL7bEGx4YBhiaSBPjfsxJuOm-2kGSE8Z8nqFjoiVHt0W-W5MYheb6Esc5sq8RmbZ5doZ8UhSscT7Zy1bW61YF31FitlqGgsTtgiYKRlTC6b-78oxlvYUh_K1b-n9fdRZLoHVIPHFc7VjX3fY9bjq8RLvXR2qFgywghzKkjVTkoweQVQyaGVfQfJBKuR7Wi1jniREr97-7oPPmH0SDnBGfwnHe5vR21_2N9L5OxfcEVsmyWiZQu2qTSQDEPbg9IMHY8YpyedeitE1kDYywblgEQHWXFV-NiYLBra8a0aO57-9l7DtSqgAxpnc6MICDcVYatdcJKDOcwVCfACBpRRwHXHB-R30G22XSLJXyjBkCEMcS1YNMVCo7QLCl3Zs5NipJSfnhDxxC1HiB6rwHpiTX8VUNpVs-5n-lLj2Ypnr28qMIL8p3viDlls4FTXabCs9BEJ23G_uQeVqvtIhwDpdgukUE4AWdALkQrPn6DXLh77cwYO3DDex3_kmeCpoHnCjP1CKFDHX4G9V3-PXyaybuXkLmLkXyU5j44-E-3FmkZnha0R2rb14abV8cxUpWBnnVp587c9Q34ZSS4r0pI5soD7apXmoNMrrOtPJ_pOqbDZ1DlC_hR6EituDgM2TwacraTaaLP-2k6o8KcM6nr9p6z2TAk6sZ36vEzrkSGV16LexvcxyDHnG9Ax_2fD9eKyQxdTT9atR4ywEWcisbkAzfcegpOMvgkT61PLH7gFbm_l8ggR_aGWxSM2rIMXSsJf8s-CRzcpKR3s3Vq4LMeWrLNBLX89Vy4wg==","summary":[]},"output_index":0,"sequence_number":3}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"id":"tsc_003acf60c95c8490006a869c42772887d2a0f853b721b18451","type":"tool_search_call","status":"in_progress","arguments":{},"call_id":null,"execution":"server"},"output_index":1,"sequence_number":4}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"id":"tsc_003acf60c95c8490006a869c42772887d2a0f853b721b18451","type":"tool_search_call","status":"completed","arguments":{"paths":["current_time"]},"call_id":null,"execution":"server"},"output_index":1,"sequence_number":5}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"id":"tso_003acf60c95c8490006a869c42be9887d29266f75facc76495","type":"tool_search_output","status":"in_progress","call_id":null,"execution":"server","tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]},"output_index":2,"sequence_number":6}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"id":"tso_003acf60c95c8490006a869c42be9887d29266f75facc76495","type":"tool_search_output","status":"completed","call_id":null,"execution":"server","tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]},"output_index":2,"sequence_number":7}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"id":"fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992","type":"function_call","status":"in_progress","arguments":"","call_id":"call_hxO6kZxIKOMH2UQ9U3Hkckz6","name":"current_time","namespace":"current_time"},"output_index":3,"sequence_number":8}
+
+        event: response.function_call_arguments.delta
+        data: {"type":"response.function_call_arguments.delta","delta":"{}","item_id":"fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992","obfuscation":"uhtoR5x7dLnC4v","output_index":3,"sequence_number":9}
+
+        event: response.function_call_arguments.done
+        data: {"type":"response.function_call_arguments.done","arguments":"{}","item_id":"fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992","output_index":3,"sequence_number":10}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"id":"fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992","type":"function_call","status":"completed","arguments":"{}","call_id":"call_hxO6kZxIKOMH2UQ9U3Hkckz6","name":"current_time","namespace":"current_time"},"output_index":3,"sequence_number":11}
+
+        event: response.completed
+        data: {"type":"response.completed","response":{"id":"resp_003acf60c95c8490006a869c3c7d8487d2a0a0ae6bd1d0ca85","object":"response","created_at":1787206716,"status":"completed","background":false,"completed_at":1787206723,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[{"id":"rs_003acf60c95c8490006a869c3d38c087d2bdde8df328cb2c29","type":"reasoning","content":[],"encrypted_content":"gAAAAABqhpxD3_y2GWzdIWtEfa4JbeMCUbDFJztMfCy43-VsKNG2PjkW6v0xqSx3lVl1AbQarQZnALLNBb9qBPxk1F_JpyY54PNQwxkBrzqvlfpTotKx3OHOYMk3qzpw0tOjRw4A0PGaU7rur1IrafbGo19AlHh8_KRjh2QSskcMmEGTv4RtQ3LVOhGbVmkGqGbPSDAtsaJmsviRBOtX0vn-mJyzrPECJPzK93m-9XKjTZNuTtQTzY4cFna2thxpz9tvBKEA3tF4sr9E6XztIi0U-kWlkXQ2uyMjtr0R7RuDDyq-Imngu824_zbUw2hHvhfbdlxLzualfXmhxvU9zVbg0jpzAH8oivmGd62NsHXEVoKLNue1TDDZsWnTRgrR16Kppa3_UdYzua7ukstrR35A_PqOcqDLrjDHOVVxYOEBiZcPGziiC8TbSHJLibT8Y4ZqTL-7gN2ceNiFxm4Sb6pCz7ecHUw8_pcB_WFNLxEFmpC1OpWEHM0aNdUDZobb_lo1a0d7mU8fuBNTpnCMfq2XhjC2BqlTpy_KOgSML_5AZM6bv0N28Y9fXZYWVDRIf0-gqsNpnsALE2ZoDs2c_p2EpSOdCUYzvVQgWKgKurvCXGBAQXjRsGfzqGzBVEQ2KkVPU5RFCAxLy2QChxR29MzFvCdQPT__8qj3zJTqA-311_M4QwQ0mQt2tMYg5mTB6skho0dSoHL2_BYPFnFOKsM4d45D2OSN3NJz8sbU1U6jijOL2BtgbArU5Z71WA6W_5XR-GIs6_k3-3f8tyOWyuG3zE4SSQOq9Xk5zEZvonT9R_-GJxSHrytf6uhf4nDmLZoYeGyCOKjyfZDWG7MGV1rc-XiUS8KAqwmads5swLg1jXq3CESugmfaNEl5xk_iM0oRQFhnECsqnN6qk5u4SauGjG1R4Ke89aOiX0SG9K8s5tY_JGVQgHSVxaeyVgVf3xtQqcmw0AXZN1mOEetgKLvk6UeyV96Wx1T5Db2wm5oSsjp-DhFZ3LwGXK4jiBXMtiQ6Q0KdSVQA26QEOQGVh9OUKLZxas_ZJTf58BDFV4QKHeE6FctiCR0FBbDfYCdY7GtofTtq5L6-rg0kcqz8ECmB95JPrn_rd31BEP5ZohQgoLTBMIFRdtY18Z5L5QNoO3BAu9dJ30YowvGI67K5zGypgG4etPlGtl4V05VE9O-TYATJjB97VfPZkOCJnl_pOy3j5FtSUA-qUdMBryswunYA_eIqAE2yXm5VRqPethu2mPAINBwHbgFOLkOk05CQgRZLQxB1izAZh3ZzAfDebkIZdF8Sl7TzJEg0BCVasKVez-d1bavX3pPhv3Qnb2Pyglg7-sz5jPQC-Z5_WjlV1eUiw4rKm9pZgrQq48D3WAO33wyMXQT5smsS6Yo8CBHsbKZg_Rr1hOpr5C_HeqjC4OwDB6R0cYQO4Q==","summary":[]},{"id":"tsc_003acf60c95c8490006a869c42772887d2a0f853b721b18451","type":"tool_search_call","status":"completed","arguments":{"paths":["current_time"]},"call_id":null,"execution":"server"},{"id":"tso_003acf60c95c8490006a869c42be9887d29266f75facc76495","type":"tool_search_output","status":"completed","call_id":null,"execution":"server","tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]},{"id":"fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992","type":"function_call","status":"completed","arguments":"{}","call_id":"call_hxO6kZxIKOMH2UQ9U3Hkckz6","name":"current_time","namespace":"current_time"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"default","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"function","defer_loading":true,"description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false},{"type":"tool_search","description":null,"parameters":null}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":{"input_tokens":659,"input_tokens_details":{"cache_write_tokens":0,"cached_tokens":0},"output_tokens":76,"output_tokens_details":{"reasoning_tokens":62},"total_tokens":735},"user":null,"metadata":{}},"sequence_number":12}
+
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      connection:
+      - keep-alive
+      content-type:
+      - text/event-stream; charset=utf-8
+      openai-processing-ms:
+      - '466'
+      openai-version:
+      - '2020-10-01'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+    status:
+      code: 200
+      message: OK
+- request:
+    headers:
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate, br, zstd
+      connection:
+      - keep-alive
+      content-length:
+      - '3288'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+    method: POST
+    parsed_body:
+      include:
+      - reasoning.encrypted_content
+      input:
+      - content: What time is it? Use your tools.
+        role: user
+      - encrypted_content: gAAAAABqhpxCbfcSqCElQrzeP4RRrf22lKzSlks4Dp5rzLRnGQKUHObgcO-NmYZaCVorh-c2kF3xBkbAD5Ym9WSm4lOFrskChg553wtgQiMLCgpVEMKxMg8TAZAmOis2EOhWYVEt28Wz8QVWnbIfXPkMtRORVrwirCwSg8ldnO1zq_Y6S52Hvk04IMEWCJI9TlLMTIu-nrfGyCaFyysY2iAsdskP_VOXqCu2inr-flwDnWfjpwm97dLnNShmDxDdqvceTWM5fqd--SYszvVt-eS0PJ66pCg4rUILfWjOqZpw2TB0bNw4y6vQB_YlmOJTH-nHNDFVj1kYZVoTDUA9WZkgColXwTRCGSJ2PPem3UnZd34kTUUo6DZHH3J5y0c20ciELcgzJScSW0NW4rDNtpYVCA4RZ_E478JMdDgd94TLqPi_bmMY2EA6rl_9-XhsSA7di0JLlzbJfh74fHQvRO72I04abVKLgbR_xGUBtwcVBIMrtlvcD9GlMmJ38mBHHvfr4toT8IfcBspDtKbuug83LRxjdKVDemIuPn12TQLp3qHmTsx085r9nBZZq-bbvUbK_aQ4xiWzNh4A6bGs7shCXOrlcGtS8CoWpugm_ars5xh9xTAc1rR2J1Uk1a_Bo3VL7bEGx4YBhiaSBPjfsxJuOm-2kGSE8Z8nqFjoiVHt0W-W5MYheb6Esc5sq8RmbZ5doZ8UhSscT7Zy1bW61YF31FitlqGgsTtgiYKRlTC6b-78oxlvYUh_K1b-n9fdRZLoHVIPHFc7VjX3fY9bjq8RLvXR2qFgywghzKkjVTkoweQVQyaGVfQfJBKuR7Wi1jniREr97-7oPPmH0SDnBGfwnHe5vR21_2N9L5OxfcEVsmyWiZQu2qTSQDEPbg9IMHY8YpyedeitE1kDYywblgEQHWXFV-NiYLBra8a0aO57-9l7DtSqgAxpnc6MICDcVYatdcJKDOcwVCfACBpRRwHXHB-R30G22XSLJXyjBkCEMcS1YNMVCo7QLCl3Zs5NipJSfnhDxxC1HiB6rwHpiTX8VUNpVs-5n-lLj2Ypnr28qMIL8p3viDlls4FTXabCs9BEJ23G_uQeVqvtIhwDpdgukUE4AWdALkQrPn6DXLh77cwYO3DDex3_kmeCpoHnCjP1CKFDHX4G9V3-PXyaybuXkLmLkXyU5j44-E-3FmkZnha0R2rb14abV8cxUpWBnnVp587c9Q34ZSS4r0pI5soD7apXmoNMrrOtPJ_pOqbDZ1DlC_hR6EituDgM2TwacraTaaLP-2k6o8KcM6nr9p6z2TAk6sZ36vEzrkSGV16LexvcxyDHnG9Ax_2fD9eKyQxdTT9atR4ywEWcisbkAzfcegpOMvgkT61PLH7gFbm_l8ggR_aGWxSM2rIMXSsJf8s-CRzcpKR3s3Vq4LMeWrLNBLX89Vy4wg==
+        id: rs_003acf60c95c8490006a869c3d38c087d2bdde8df328cb2c29
+        summary: []
+        type: reasoning
+      - arguments:
+          queries:
+          - current_time
+        call_id: null
+        execution: server
+        id: tsc_003acf60c95c8490006a869c42772887d2a0f853b721b18451
+        status: completed
+        type: tool_search_call
+      - call_id: null
+        execution: server
+        id: tso_003acf60c95c8490006a869c42be9887d29266f75facc76495
+        status: completed
+        tools:
+        - defer_loading: true
+          description: |-
+            <summary>Get the current time in ISO format.</summary>
+            <returns>
+            <description>The current UTC time in ISO format string.</description>
+            </returns>
+          name: current_time
+          parameters:
+            additionalProperties: false
+            properties: {}
+            type: object
+          strict: false
+          type: function
+        type: tool_search_output
+      - arguments: '{}'
+        call_id: call_hxO6kZxIKOMH2UQ9U3Hkckz6
+        id: fc_003acf60c95c8490006a869c4321b487d2ab7be70232aa8992
+        name: current_time
+        namespace: current_time
+        type: function_call
+      - call_id: call_hxO6kZxIKOMH2UQ9U3Hkckz6
+        output: '2023-06-21T12:08:45.485981+00:00'
+        type: function_call_output
+      instructions: 'Additional capabilities, loaded on demand: `current_time()`.'
+      model: gpt-5.5-2026-04-23
+      reasoning:
+        context: all_turns
+      stream: true
+      tool_choice: auto
+      tools:
+      - type: tool_search
+      - defer_loading: true
+        description: |-
+          <summary>Get the current time in ISO format.</summary>
+          <returns>
+          <description>The current UTC time in ISO format string.</description>
+          </returns>
+        name: current_time
+        parameters:
+          additionalProperties: false
+          properties: {}
+          type: object
+        strict: false
+        type: function
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: |+
+        event: response.created
+        data: {"type":"response.created","response":{"id":"resp_003acf60c95c8490006a869c4631bc87d2bd37fa544695a776","object":"response","created_at":1787206726,"status":"in_progress","background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"auto","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"tool_search","description":null,"parameters":null},{"type":"namespace","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","tools":[{"type":"function","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
+
+        event: response.in_progress
+        data: {"type":"response.in_progress","response":{"id":"resp_003acf60c95c8490006a869c4631bc87d2bd37fa544695a776","object":"response","created_at":1787206726,"status":"in_progress","background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"auto","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"tool_search","description":null,"parameters":null},{"type":"namespace","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","tools":[{"type":"function","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
+
+        event: response.output_item.added
+        data: {"type":"response.output_item.added","item":{"id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","type":"message","status":"in_progress","content":[],"phase":"final_answer","role":"assistant"},"output_index":0,"sequence_number":2}
+
+        event: response.content_part.added
+        data: {"type":"response.content_part.added","content_index":0,"item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","output_index":0,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":""},"sequence_number":3}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"The","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"y4RkN0NqUopxC","output_index":0,"sequence_number":4}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" current","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"xGVvq2NC","output_index":0,"sequence_number":5}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" UTC","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"jpk2rX257DxB","output_index":0,"sequence_number":6}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" time","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"1c73lDcyijf","output_index":0,"sequence_number":7}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" is","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"9dJevsC0y9coD","output_index":0,"sequence_number":8}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":" **","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"xAuIHGpm4r87v","output_index":0,"sequence_number":9}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"202","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"lL0CXA0hfd7cj","output_index":0,"sequence_number":10}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"3","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"rkCVeWYToK9ZZJ4","output_index":0,"sequence_number":11}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"-","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"KRXbDORgn90y6Cj","output_index":0,"sequence_number":12}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"06","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"4norwnVgP2QvmH","output_index":0,"sequence_number":13}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"-","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"ZtGA3qlzT7ETKwW","output_index":0,"sequence_number":14}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"21","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"l2ULnyMqM9DCnV","output_index":0,"sequence_number":15}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"T","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"kMPe4PSbkIpW7mI","output_index":0,"sequence_number":16}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"12","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"RPLayExWNSXWz9","output_index":0,"sequence_number":17}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":":","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"L2AvBbFOLLQJSuS","output_index":0,"sequence_number":18}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"08","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"ppHIGedjqpHocq","output_index":0,"sequence_number":19}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":":","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"BlGA2Lu6FaQ7FB4","output_index":0,"sequence_number":20}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"45","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"dNRqKK4H74woS7","output_index":0,"sequence_number":21}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":".","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"Cd7dJYb959ugKlq","output_index":0,"sequence_number":22}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"485","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"rMDfnDTCxwL6B","output_index":0,"sequence_number":23}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"981","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"6NFSXfTskzBkm","output_index":0,"sequence_number":24}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"+","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"mXclsXYyW4FX8Al","output_index":0,"sequence_number":25}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"00","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"RWIWXHxY6Mt29P","output_index":0,"sequence_number":26}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":":","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"3Q3MnpTR5IbT5PC","output_index":0,"sequence_number":27}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"00","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"lKzwJSN3GnFtqP","output_index":0,"sequence_number":28}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":"**","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"5Bfcg5WQjZ1OWv","output_index":0,"sequence_number":29}
+
+        event: response.output_text.delta
+        data: {"type":"response.output_text.delta","content_index":0,"delta":".","item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"obfuscation":"2bFHRJIXE7b1kcj","output_index":0,"sequence_number":30}
+
+        event: response.output_text.done
+        data: {"type":"response.output_text.done","content_index":0,"item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","logprobs":[],"output_index":0,"sequence_number":31,"text":"The current UTC time is **2023-06-21T12:08:45.485981+00:00**."}
+
+        event: response.content_part.done
+        data: {"type":"response.content_part.done","content_index":0,"item_id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","output_index":0,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":"The current UTC time is **2023-06-21T12:08:45.485981+00:00**."},"sequence_number":32}
+
+        event: response.output_item.done
+        data: {"type":"response.output_item.done","item":{"id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","type":"message","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The current UTC time is **2023-06-21T12:08:45.485981+00:00**."}],"phase":"final_answer","role":"assistant"},"output_index":0,"sequence_number":33}
+
+        event: response.completed
+        data: {"type":"response.completed","response":{"id":"resp_003acf60c95c8490006a869c4631bc87d2bd37fa544695a776","object":"response","created_at":1787206726,"status":"completed","background":false,"completed_at":1787206727,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":"Additional capabilities, loaded on demand: `current_time()`.","max_output_tokens":null,"max_tool_calls":null,"model":"gpt-5.5-2026-04-23","moderation":null,"output":[{"id":"msg_003acf60c95c8490006a869c470d5087d28f9ecb5286270956","type":"message","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"The current UTC time is **2023-06-21T12:08:45.485981+00:00**."}],"phase":"final_answer","role":"assistant"}],"parallel_tool_calls":true,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":null,"prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"medium","mode":"standard","summary":null},"safety_identifier":null,"service_tier":"default","store":true,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"medium"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[{"type":"tool_search","description":null,"parameters":null},{"type":"namespace","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","tools":[{"type":"function","description":"<summary>Get the current time in ISO format.</summary>\n<returns>\n<description>The current UTC time in ISO format string.</description>\n</returns>","name":"current_time","output_schema":null,"parameters":{"additionalProperties":false,"properties":{},"type":"object"},"strict":false}]}],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":{"input_tokens":704,"input_tokens_details":{"cache_write_tokens":0,"cached_tokens":0},"output_tokens":31,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":735},"user":null,"metadata":{}},"sequence_number":34}
+
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      connection:
+      - keep-alive
+      content-type:
+      - text/event-stream; charset=utf-8
+      openai-processing-ms:
+      - '537'
+      openai-version:
+      - '2020-10-01'
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+    status:
+      code: 200
+      message: OK
+version: 1
+...
